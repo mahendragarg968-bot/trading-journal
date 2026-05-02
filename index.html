@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trading Journal Pro</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            background: #0b1b3a;
+            font-family: Arial, sans-serif;
+            color: #e5e7eb;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #38bdf8;
+        }
+
+        .form-box {
+            width: 450px;
+            max-width: 95%;
+            margin: auto;
+            background: #13294b;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 8px;
+            background: #1e3a66;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #22c55e;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+        }
+
+        table {
+            width: 98%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: #13294b;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #1e3a66;
+        }
+
+        th {
+            background: #0ea5e9;
+        }
+
+        .profit { color: #22c55e; }
+        .loss { color: #ef4444; }
+
+        .btn {
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            margin: 2px;
+        }
+
+        .edit { background: #facc15; }
+        .delete { background: #ef4444; color: white; }
+    </style>
+</head>
+
+<body>
+
+<h2>⚡ Trading Journal Pro</h2>
+
+<div class="form-box">
+
+    <!-- SINGLE FORM (ADD + EDIT) -->
+    <form method="POST" action="/add">
+
+        <input type="hidden" name="id" id="trade_id">
+
+        <input name="symbol" id="symbol" placeholder="Symbol" required>
+
+        <select name="direction" id="direction">
+            <option value="BUY">BUY</option>
+            <option value="SELL">SELL</option>
+        </select>
+
+        <input name="quantity" id="quantity" placeholder="Quantity" required>
+
+        <input name="entry" id="entry" placeholder="Entry Price" required>
+
+        <input name="exit" id="exit" placeholder="Exit Price" required>
+
+        <input name="psychology" id="psychology" placeholder="Psychology" required>
+
+        <button type="submit">SAVE / UPDATE 🚀</button>
+
+    </form>
+
+</div>
+
+<h2>📊 Trade History</h2>
+
+<table>
+
+<tr>
+    <th>Symbol</th>
+    <th>Side</th>
+    <th>Qty</th>
+    <th>Entry</th>
+    <th>Exit</th>
+    <th>Psychology</th>
+    <th>PnL</th>
+    <th>Actions</th>
+</tr>
+
+{% for t in trades %}
+<tr>
+    <td>{{t.symbol}}</td>
+    <td>{{t.direction}}</td>
+    <td>{{t.quantity}}</td>
+    <td>{{t.entry}}</td>
+    <td>{{t.exit}}</td>
+    <td>{{t.psychology}}</td>
+
+    {% if t.pnl >= 0 %}
+        <td class="profit">+{{t.pnl}}</td>
+    {% else %}
+        <td class="loss">{{t.pnl}}</td>
+    {% endif %}
+
+    <td>
+        <button class="btn edit"
+            onclick="editTrade('{{t.id}}','{{t.symbol}}','{{t.direction}}','{{t.quantity}}','{{t.entry}}','{{t.exit}}','{{t.psychology}}')">
+            Edit
+        </button>
+
+        <button class="btn delete"
+            onclick="deleteTrade('{{t.id}}')">
+            Delete
+        </button>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+<script>
+function editTrade(id, symbol, direction, quantity, entry, exit, psychology) {
+    document.getElementById("trade_id").value = id;
+    document.getElementById("symbol").value = symbol;
+    document.getElementById("direction").value = direction;
+    document.getElementById("quantity").value = quantity;
+    document.getElementById("entry").value = entry;
+    document.getElementById("exit").value = exit;
+    document.getElementById("psychology").value = psychology;
+
+    window.scrollTo(0, 0);
+}
+
+function deleteTrade(id) {
+    if(confirm("Delete this trade permanently?")) {
+        window.location.href = "/delete/" + id;
+    }
+}
+</script>
+
+</body>
+</html>

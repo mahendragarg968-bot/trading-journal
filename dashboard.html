@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trading Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #0b1b3a;
+            color: white;
+        }
+
+        .header {
+            padding: 20px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: #38bdf8;
+            background: #13294b;
+        }
+
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 20px;
+        }
+
+        .card {
+            background: #13294b;
+            width: 200px;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+
+        .value {
+            font-size: 24px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .profit { color: #22c55e; }
+        .loss { color: #ef4444; }
+        .blue { color: #38bdf8; }
+
+        .btn {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    📊 Trading Journal Dashboard
+</div>
+
+<div class="grid">
+
+    <div class="card">
+        Total Trades
+        <div class="value blue">{{total_trades}}</div>
+    </div>
+
+    <div class="card">
+        Wins
+        <div class="value profit">{{wins}}</div>
+    </div>
+
+    <div class="card">
+        Losses
+        <div class="value loss">{{losses}}</div>
+    </div>
+
+    <div class="card">
+        Total PnL
+        <div class="value {% if total_pnl >= 0 %}profit{% else %}loss{% endif %}">
+            {{total_pnl}}
+        </div>
+    </div>
+
+    <div class="card">
+        Win Rate
+        <div class="value blue">{{win_rate}}%</div>
+    </div>
+
+</div>
+
+<div class="btn">
+    <a href="/">⬅ Back to Journal</a>
+</div>
+
+</body>
+</html>
